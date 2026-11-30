@@ -67,6 +67,8 @@ export const SERIES = [   // [number, title as on the reel, release day, what it
   ['17', 'Not your running buddy', '2026-11-25', 'exercise and summer heat'],
   ['18', 'Kids, cats and other dogs', '2026-11-27', 'living with children, cats and other dogs'],
   ['19', 'Boy or girl?', '2026-11-30', 'male or female: size, temperament, heat'],
+  ['20', 'My health, honestly', '2026-12-02', 'breed health: bloat signs and why it means an emergency vet right away, epilepsy, hips, elbows, shoulders and eyes'],
+  ['21', "It's in my genes", '2026-12-04', 'why the breed is prone to the same problems: few ancestors, low genetic diversity, inherited tendencies'],
 ];
 /** the series block of the prompt: episodes already out, plus the next one as "coming" */
 export function series(now = Date.now()) {
