@@ -28,5 +28,5 @@ export const EPISODES: Episode[] = [
   { n: '09', yt: ['xX_iClvxNFE', 'mia5S8l_G1E', '9hbxDt4QBtk'], title: "Why a good puppy isn't cheap", image: '/assets/ep/ep09.jpg', topic: 'buying', date: '2026-10-21', parts: ['The mom', 'One litter', 'My whole life'] },
   { n: '10', yt: ['pURD5ug_J28', 'T-BRePEW01U', 'RNasucpPOK0'], partDates: ['2026-11-04', '2026-11-06', '2026-11-06'], title: 'What to ask a breeder', image: '/assets/ep/ep10.jpg', topic: 'buying', date: '2026-11-04', parts: ['The parents', 'The puppy', 'After you say yes'] },
   { n: '11', yt: ['_pEpgKw0TfM'], partDates: ['2026-11-06'], title: 'My breed evaluation', image: '/assets/ep/ep11.jpg', topic: 'breeding', date: '2026-11-06' },
-  { n: '12', title: 'Is a Swissy right for you?', topic: 'ownership', date: null },
+  { n: '12', mp4: [CDN + 'b4f382ae-535c-4e0f-a50e-cf925266c4d9.mp4'], title: 'Season one: the finale', image: '/assets/ep/ep12.jpg', topic: 'ownership', date: '2026-11-13' },
 ];
