@@ -198,6 +198,8 @@ const sceneVars = `--num-top:${SHELF.numTop}px;--num-h:${SHELF.numH}px;--num-siz
 
   /* Desktop: the bookshelf */
   @media (min-width: 900px) and (hover: hover) {
+    /* keep the last book clear of the chapter rail (Progress.astro: fixed, right 22px, label 36px further in) */
+    .shelf-wrap { padding-right: max(var(--gutter-r), 92px); }
     .shelf { height: min(580px, 70vh); }
     .shelf { perspective: 1700px; perspective-origin: 50% -30%; }
     .book { flex: 1 1 0; min-width: 0; height: 100%; transform-style: preserve-3d; transition: flex-basis .7s cubic-bezier(.2,.7,.2,1), flex-grow .7s cubic-bezier(.2,.7,.2,1); }
