@@ -12,7 +12,7 @@ const site = Astro.site!.toString().replace(/\/$/, '');
     <link rel="canonical" href={`${site}/en/`} />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={`${site}/${l}/`} />)}
     <link rel="alternate" hreflang="x-default" href={`${site}/`} />
-    <meta name="robots" content="noindex" />
+    {/* no "noindex" here: the canonical hands this address (the one in our profiles) over to /en/; noindex would contradict it */}
     <script is:inline define:vars={{ locales }}>
       var pick = 'en';
       var langs = navigator.languages || [navigator.language || 'en'];

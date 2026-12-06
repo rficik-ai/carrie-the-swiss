@@ -18,7 +18,8 @@ import Progress from '../../components/Progress.astro';
 import Cards from '../../components/Cards.astro';
 import RealCarrie from '../../components/RealCarrie.astro';
 import Quiz from '../../components/Quiz.astro';
-import { availableLocales, t, type Locale } from '../../i18n';
+import { availableLocales, HTML_LANG, t, type Locale } from '../../i18n';
+import { INSTAGRAM, YOUTUBE } from '../../data/episodes';
 // the first screen's fonts, fetched with the stylesheet instead of after it: the logo (Cinzel 600/700), the first title
 // (Montserrat) and the line above it (Manrope). Only the latin files every language uses; other subsets load as before.
 import fMark6 from '@fontsource/cinzel/files/cinzel-latin-600-normal.woff2?url';
@@ -32,11 +33,22 @@ export function getStaticPaths() {
 }
 const locale = Astro.params.lang as Locale;
 const s = t(locale);
+// for search engines only (nothing visible): who runs the site and which profiles belong to it
+const home = Astro.site!.toString();
+const LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${home}#org`, name: 'Carrie the Swiss', url: home, logo: `${home}assets/img/crest.png`, sameAs: [INSTAGRAM, YOUTUBE] },
+    { '@type': 'WebSite', '@id': `${home}#site`, name: 'Carrie the Swiss', url: home, publisher: { '@id': `${home}#org` } },
+    { '@type': 'WebPage', url: `${home}${locale}/`, name: s.meta.title, description: s.meta.description, inLanguage: HTML_LANG[locale], isPartOf: { '@id': `${home}#site` } },
+  ],
+};
 ---
 <Base locale={locale} title={s.meta.title} description={s.meta.description}>
   {/* the first screen's picture (the film's poster) comes first; the film itself waits for the first title (Hero) */}
   <link slot="head" rel="preload" as="image" href="/assets/film/poster.jpg" fetchpriority="high" />
   {FIRST_FONTS.map((f) => <link slot="head" rel="preload" as="font" type="font/woff2" href={f} crossorigin />)}
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(LD).replace(/</g, '\\u003c')} />
   <Header locale={locale} />
   <main>
     <Hero locale={locale} house>
