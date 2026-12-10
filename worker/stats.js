@@ -42,6 +42,14 @@ export class Stats extends DurableObject {
       byLang: by('l'), byDev: by('d'), byRef: by('r', 15), byCountry: by('c', 15),
     };
   }
+  // a write check for the nightly export: one counter per day in its own table (never mixed with the visitors' tally),
+  // so "no rows" can be told apart from "the storage stopped taking writes" (O-049)
+  check(day) {
+    this.sql.exec('CREATE TABLE IF NOT EXISTS hb (day TEXT PRIMARY KEY, n INTEGER NOT NULL)');
+    this.sql.exec('INSERT INTO hb (day, n) VALUES (?, 1) ON CONFLICT (day) DO UPDATE SET n = n + 1', day);
+    const last = this.sql.exec("SELECT MAX(day) AS day FROM ev WHERE e = 'visit'").toArray()[0]?.day ?? null;
+    return { write: this.sql.exec('SELECT n FROM hb WHERE day = ?', day).toArray()[0]?.n > 0, lastVisitDay: last };
+  }
   // every tally row since a day, for the JSON export (counts only, nothing about people)
   raw(since) {
     return this.sql.exec('SELECT day, e, v, l, d, r, c, n FROM ev WHERE day >= ? ORDER BY day, e, v LIMIT 20000', since).toArray();
@@ -151,8 +159,10 @@ export async function stats(request, env) {
     const since = new Date(Date.now() - (d - 1) * 864e5).toISOString().slice(0, 10);
     try {
       const rows = await book(env).raw(since);
+      let storage;
+      try { storage = await book(env).check(new Date().toISOString().slice(0, 10)); } catch (err) { storage = { write: false, error: String(err?.message || err) }; }
       return json({ v: 1, generated: new Date().toISOString(), days: d, since, cols: ['day', 'e', 'v', 'l', 'd', 'r', 'c', 'n'],
-        rows: rows.map((r) => [r.day, r.e, r.v, r.l, r.d, r.r, r.c, Number(r.n) || 0]), truncated: rows.length >= 20000 });
+        rows: rows.map((r) => [r.day, r.e, r.v, r.l, r.d, r.r, r.c, Number(r.n) || 0]), truncated: rows.length >= 20000, storage });
     } catch (err) {
       return json({ v: 1, error: String(err?.message || err) }, 500);
     }
