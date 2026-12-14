@@ -69,11 +69,16 @@ export const SERIES = [   // [number, title as on the reel, release day, what it
   ['19', 'Boy or girl?', '2026-11-30', 'male or female: size, temperament, heat'],
   ['20', 'My health, honestly', '2026-12-02', 'breed health: bloat signs and why it means an emergency vet right away, epilepsy, hips, elbows, shoulders and eyes'],
   ['21', "It's in my genes", '2026-12-04', 'why the breed is prone to the same problems: few ancestors, low genetic diversity, inherited tendencies'],
+  ['22', 'What I really cost', '2026-12-16', 'the monthly cost of a big dog: food by type, large-breed puppy food, medicines dosed by weight, pet insurance'],
+  ['23', 'Adopt? Yes. Easy? No.', '2026-12-18', 'adopting an adult dog: what you gain, settling in, what to ask the shelter'],
+  ['24', 'So… is a Swissy right for you?', '2026-12-21', 'season two finale: who a Swissy suits and who not, plus the quiz on this website'],
+  ['25', 'A puppy under the tree? Wait.', '2026-12-23', 'season three starts: why to wait with a puppy until after the holidays, what to give instead, holiday foods toxic for dogs'],
+  ['26', 'Swissy or Berner? How to tell us apart.'],   // no date until it is scheduled: shown as "coming" only
 ];
 /** the series block of the prompt: episodes already out, plus the next one as "coming" */
 export function series(now = Date.now()) {
-  const out = SERIES.filter(([, , d]) => Date.parse(`${d}T17:00:00Z`) <= now);
-  const next = SERIES.find(([, , d]) => Date.parse(`${d}T17:00:00Z`) > now);
+  const out = SERIES.filter(([, , d]) => d && Date.parse(`${d}T17:00:00Z`) <= now);
+  const next = SERIES.find(([, , d]) => !d || Date.parse(`${d}T17:00:00Z`) > now);   // undated = scheduled later
   return [
     'THE SERIES (short reels, @carrietheswiss on Instagram, Facebook and YouTube)',
     `Out now: ${out.map(([n, t, , about]) => `${n} "${t}"${about ? ` (${about})` : ''}`).join(' · ')}.`,
