@@ -40,7 +40,11 @@
     "more_title": "La próxima temporada ya está en marcha.",
     "more_text": "Queda muchísimo por aprender. Sígueme para no perderte la próxima estantería.",
     "open": "Abrir el libro",
-    "swipe": "desliza"
+    "swipe": "desliza",
+    "s2_eyebrow": "Temporada dos",
+    "s2_title": "Doce libros más.",
+    "s3_eyebrow": "Temporada tres",
+    "s3_title": "Empieza una nueva estantería."
   },
   "topics": {
     "intro": "Intro",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "¿Es un Swissy el perro adecuado para ti? La respuesta sincera."
+    },
+    "13": {
+      "line": "Un perro grande crece despacio. Qué significa para ti."
+    },
+    "14": {
+      "line": "Pelo: por todas partes. Babas: casi nada. Ladridos: hablemos."
+    },
+    "15": {
+      "line": "Tirar lo llevo en la sangre. Así paseamos bien de todos modos."
+    },
+    "16": {
+      "line": "¿Cuánto tiempo puede quedarse solo un perro? Nuestra versión sincera."
+    },
+    "17": {
+      "line": "¿Buscas compañero para un maratón? Perro equivocado. ¿Para el senderismo? Hola."
+    },
+    "18": {
+      "line": "¿Gigante bonachón? Sí. ¿Niñera? Nunca."
+    },
+    "19": {
+      "line": "¿Macho o hembra? Elige al perro, no la etiqueta."
+    },
+    "20": {
+      "line": "A qué es propensa mi raza y cuándo hay que ir al veterinario ya."
+    },
+    "21": {
+      "line": "Por qué mi raza se topa siempre con los mismos problemas de salud."
+    },
+    "22": {
+      "line": "Comida, veterinario, seguro: lo que cuesta de verdad un perro grande al mes."
+    },
+    "23": {
+      "line": "Adoptar un perro adulto: lo que ganas y qué preguntar en el refugio."
+    },
+    "24": {
+      "line": "A quién le va un Swissy y a quién no. El final de temporada."
+    },
+    "25": {
+      "line": "¿Un cachorro bajo el árbol? Por qué esperar es el mejor regalo."
+    },
+    "26": {
+      "line": "Misma familia, mismos colores. Cómo distinguir un Swissy de un Boyero de Berna."
     }
   },
   "guide": {

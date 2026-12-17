@@ -40,7 +40,11 @@
     "more_title": "La prossima stagione è già in lavorazione.",
     "more_text": "C’è ancora tanto da imparare. Seguimi per non perderti il prossimo scaffale.",
     "open": "Apri il libro",
-    "swipe": "scorri"
+    "swipe": "scorri",
+    "s2_eyebrow": "Stagione due",
+    "s2_title": "Altri dodici libri.",
+    "s3_eyebrow": "Stagione tre",
+    "s3_title": "Inizia un nuovo scaffale."
   },
   "topics": {
     "intro": "Intro",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "Uno Swissy è il cane giusto per te? La risposta sincera."
+    },
+    "13": {
+      "line": "Un cane grande cresce piano. Cosa significa per te."
+    },
+    "14": {
+      "line": "Peli: ovunque. Bava: quasi niente. Abbaiare: parliamone."
+    },
+    "15": {
+      "line": "Tirare ce l'ho nel sangue. Ecco come camminiamo bene lo stesso."
+    },
+    "16": {
+      "line": "Quanto può restare solo in casa un cane? La nostra versione sincera."
+    },
+    "17": {
+      "line": "Cerchi un compagno per la maratona? Cane sbagliato. Per le escursioni? Ciao."
+    },
+    "18": {
+      "line": "Gigante buono? Sì. Babysitter? Mai."
+    },
+    "19": {
+      "line": "Maschio o femmina? Scegli il cane, non l'etichetta."
+    },
+    "20": {
+      "line": "A cosa è predisposta la mia razza e quando serve subito il veterinario."
+    },
+    "21": {
+      "line": "Perché la mia razza incontra sempre gli stessi problemi di salute."
+    },
+    "22": {
+      "line": "Cibo, veterinario, assicurazione: quanto costa davvero un cane grande al mese."
+    },
+    "23": {
+      "line": "Adottare un cane adulto: cosa ci guadagni e cosa chiedere al rifugio."
+    },
+    "24": {
+      "line": "A chi si addice uno Swissy, e a chi no. Il finale di stagione."
+    },
+    "25": {
+      "line": "Un cucciolo sotto l'albero? Perché aspettare è il regalo più gentile."
+    },
+    "26": {
+      "line": "Stessa famiglia, stessi colori. Come distinguere uno Swissy da un Bovaro del Bernese."
     }
   },
   "guide": {

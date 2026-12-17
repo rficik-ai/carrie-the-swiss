@@ -40,7 +40,11 @@
     "more_title": "Kolejny sezon już powstaje.",
     "more_text": "Jeszcze tyle do odkrycia. Obserwuj mnie, żeby nie przegapić następnej półki.",
     "open": "Otwórz książkę",
-    "swipe": "przesuń"
+    "swipe": "przesuń",
+    "s2_eyebrow": "Sezon drugi",
+    "s2_title": "Kolejne dwanaście książek.",
+    "s3_eyebrow": "Sezon trzeci",
+    "s3_title": "Zaczyna się nowa półka."
   },
   "topics": {
     "intro": "Wstęp",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "Czy Swissy to pies dla ciebie? Szczera odpowiedź."
+    },
+    "13": {
+      "line": "Duży pies dorasta powoli. Co to oznacza dla ciebie."
+    },
+    "14": {
+      "line": "Sierść: wszędzie. Ślina: prawie wcale. Szczekanie: porozmawiajmy."
+    },
+    "15": {
+      "line": "Ciągnięcie mam we krwi. Tak i tak chodzimy ładnie."
+    },
+    "16": {
+      "line": "Jak długo pies może zostać sam w domu? Nasza szczera wersja."
+    },
+    "17": {
+      "line": "Szukasz partnera do maratonu? Zły pies. Kumpla na wędrówki? Cześć."
+    },
+    "18": {
+      "line": "Łagodny olbrzym? Tak. Niania? Nigdy."
+    },
+    "19": {
+      "line": "Pies czy suka? Wybierz psa, nie etykietę."
+    },
+    "20": {
+      "line": "Do czego moja rasa ma skłonności i kiedy od razu do weterynarza."
+    },
+    "21": {
+      "line": "Dlaczego moją rasę wciąż dotykają te same problemy zdrowotne."
+    },
+    "22": {
+      "line": "Karma, weterynarz, ubezpieczenie: ile naprawdę kosztuje duży pies miesięcznie."
+    },
+    "23": {
+      "line": "Adopcja dorosłego psa: co zyskujesz i o co zapytać w schronisku."
+    },
+    "24": {
+      "line": "Komu Swissy pasuje, a komu nie. Finał sezonu."
+    },
+    "25": {
+      "line": "Szczeniak pod choinkę? Dlaczego czekanie to lepszy prezent."
+    },
+    "26": {
+      "line": "Ta sama rodzina, te same kolory. Jak odróżnić Swissy od berneńczyka."
     }
   },
   "guide": {

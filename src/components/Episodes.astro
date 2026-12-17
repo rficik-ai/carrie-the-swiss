@@ -371,24 +371,30 @@ const sceneVars = `--num-top:${SHELF.numTop}px;--num-h:${SHELF.numH}px;--num-siz
       : `<video src="${id}" controls autoplay playsinline preload="metadata" title="Carrie the Swiss"></video>`;
     partsBox.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
   };
-  shelf.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) => {
-    a.addEventListener('click', (ev) => {
-      if (typeof dlg.showModal !== 'function') return;
-      ev.preventDefault();
-      // a part before its release day is not offered yet
-      const dates = (a.dataset.dates || '').split(',');
-      const ids = a.dataset.yt!.split(',').filter((_, i) => !dates[i] || new Date(dates[i] + 'T00:00:00') <= new Date());
-      if (!ids.length) return;
-      track('ep_play', a.dataset.n ?? '');
-      dlg.querySelector('.ptitle')!.textContent = a.dataset.title!;
+  // opens the player; false if there is nothing to play yet (a part before its release day is not offered)
+  const openPlayer = (yt: string, datesStr: string, title: string): boolean => {
+      if (typeof dlg.showModal !== 'function') return false;
+      const dates = datesStr.split(',');
+      const ids = yt.split(',').filter((_, i) => !dates[i] || new Date(dates[i] + 'T00:00:00') <= new Date());
+      if (!ids.length) return false;
+      dlg.querySelector('.ptitle')!.textContent = title;
       partsBox.innerHTML = ids.length > 1 ? ids.map((id, i) => `<button type="button" data-id="${id}">${i + 1}/${ids.length}</button>`).join('') : '';
       partsBox.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => showPart(b.dataset.id!)));
       showPart(ids[0]);
       if (current) { current.classList.remove('playing'); current.querySelector('video')?.pause(); current = null; }
       modal = true;
       dlg.showModal();
+      return true;
+  };
+  shelf.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) => {
+    a.addEventListener('click', (ev) => {
+      if (typeof dlg.showModal !== 'function') return;
+      ev.preventDefault();
+      if (openPlayer(a.dataset.yt!, a.dataset.dates || '', a.dataset.title!)) track('ep_play', a.dataset.n ?? '');
     });
   });
+  // later seasons (Seasons.astro) play in the same player
+  window.addEventListener('play-ep', (e) => { const d = (e as CustomEvent).detail; openPlayer(d.ids, d.dates || '', d.title); });
   const shutPlayer = () => { frame.innerHTML = ''; dlg.close(); };
   dlg.querySelector('.pclose')!.addEventListener('click', shutPlayer);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) shutPlayer(); });

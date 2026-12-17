@@ -40,7 +40,11 @@
     "more_title": "Další řada už vzniká.",
     "more_text": "Je toho ještě tolik k naučení. Sledujte mě, ať vám neuteče další polička.",
     "open": "Otevřít knihu",
-    "swipe": "posuňte"
+    "swipe": "posuňte",
+    "s2_eyebrow": "Druhá řada",
+    "s2_title": "Dalších dvanáct knih.",
+    "s3_eyebrow": "Třetí řada",
+    "s3_title": "Začíná nová police."
   },
   "topics": {
     "intro": "Úvod",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "Je Swissy ten pravý pes pro vás? Upřímná odpověď."
+    },
+    "13": {
+      "line": "Velký pes roste pomalu. Co to znamená pro vás."
+    },
+    "14": {
+      "line": "Chlupy: všude. Slintání: skoro ne. Štěkání: promluvme si."
+    },
+    "15": {
+      "line": "Tahání mám v krvi. Takhle přesto chodíme hezky."
+    },
+    "16": {
+      "line": "Jak dlouho může být pes doma sám? Naše upřímná verze."
+    },
+    "17": {
+      "line": "Chcete parťáka na maraton? Špatný pes. Parťáka na túry? Ahoj."
+    },
+    "18": {
+      "line": "Jemný obr? Ano. Chůva? Nikdy."
+    },
+    "19": {
+      "line": "Pes, nebo fena? Vybírejte psa, ne nálepku."
+    },
+    "20": {
+      "line": "K čemu má moje plemeno sklony a kdy hned k veterináři."
+    },
+    "21": {
+      "line": "Proč moje plemeno trápí pořád stejné zdravotní problémy."
+    },
+    "22": {
+      "line": "Krmivo, veterinář, pojištění: kolik velký pes opravdu stojí měsíčně."
+    },
+    "23": {
+      "line": "Adopce dospělého psa: co získáte a na co se zeptat v útulku."
+    },
+    "24": {
+      "line": "Komu se Swissy hodí a komu ne. Finále řady."
+    },
+    "25": {
+      "line": "Štěně pod stromeček? Proč je čekání lepší dárek."
+    },
+    "26": {
+      "line": "Stejná rodina, stejné barvy. Jak poznat Swissyho od bernského salašníka."
     }
   },
   "guide": {

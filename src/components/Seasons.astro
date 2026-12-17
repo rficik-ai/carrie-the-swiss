@@ -1,0 +1,145 @@
+---
+// Season two and later (D-005 A): the film's shelf holds season one's twelve books; the next seasons stand on
+// shelves of their own under the film, with the same book pages (cover with a short clip, number, topic, title, line).
+import { type Locale, t } from '../i18n';
+import { LATER } from '../data/episodes';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = t(locale);
+const E = s.episodes as Record<string, string>;
+const lines = s.ep as Record<string, { line: string }>;
+const topics = s.topics as Record<string, string>;
+const play = E.play ?? 'Play episode';
+const NAMES: Record<number, [string, string]> = { 2: [E.s2_eyebrow, E.s2_title], 3: [E.s3_eyebrow, E.s3_title] };
+const seasons = [...new Set(LATER.map((e) => e.season))];
+---
+<section class="block light seasons" id="seasons" data-labels={JSON.stringify({ out: E.out, soon: E.soon, prod: E.production })} data-locale={locale}>
+  {seasons.map((n) => (
+    <div class="wrap sz">
+      <div class="shead" data-reveal>
+        <p class="eyebrow kicker">{NAMES[n]?.[0]}</p>
+        <h2>{NAMES[n]?.[1]}</h2>
+      </div>
+      <ol class="sgrid">
+        {LATER.filter((e) => e.season === n).map((e) => (
+          <li class="card" data-date={e.date ?? ''} data-n={e.n}>
+            <a class="ccover" href={e.mp4?.[0] ?? '#'} data-n={e.n} data-yt={e.mp4?.join(',')} data-dates={e.date ?? ''} data-title={e.title} aria-label={`${play}: ${e.n} · ${e.title}`}>
+              <span class="bg" style={e.image ? `background-image:url(${e.image})` : undefined}></span>
+              {e.image && <video class="clip" muted loop playsinline preload="none" aria-hidden="true" data-src={e.image.replace('.jpg', '.mp4')}></video>}
+              <span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            </a>
+            <div class="cstory">
+              <span class="row"><span class="bign" aria-hidden="true">{e.n}</span><span class="status"></span></span>
+              <span class="tag">{topics[e.topic]}</span>
+              <h3 class="title">{e.title}</h3>
+              <span class="rule" aria-hidden="true"></span>
+              <p class="line">{lines[e.n]?.line}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</section>
+
+<style>
+  .seasons { padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(40px, 6vw, 80px); }
+  .sz + .sz { margin-top: clamp(48px, 7vw, 96px); }
+  /* keep the cards clear of the chapter rail on the right (Progress.astro), as the season-one shelf does */
+  @media (min-width: 900px) and (hover: hover) { .sz { padding-right: max(var(--gutter-r), 92px); } }
+  /* phone/tablet: the rail's label stands at ~36-46 px from the right edge, so the cards end before it */
+  @media (max-width: 899px), (hover: none) { .sz { padding-right: max(var(--gutter-r), 50px); } }
+  .shead { margin-bottom: 26px; }
+  .shead h2 { margin: 0; }
+  .sgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); }
+  .card { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: #f8f2e4; box-shadow: 0 14px 30px -18px rgba(0,0,0,.5); }
+  .ccover { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #15120d; color: var(--ivory); text-decoration: none; }
+  .card:not(.out) .ccover { pointer-events: none; cursor: default; }
+  .bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 60% 30%, #3a2f1c 0%, #15120d 70%); background-size: cover; background-position: center; }
+  .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+  .card.playing .clip { opacity: 1; }
+  .playbtn { position: absolute; z-index: 3; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(13,12,10,.4); border: 1.5px solid rgba(234,211,154,.9);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 10px 40px rgba(0,0,0,.35); transition: transform .35s cubic-bezier(.2,.7,.2,1), background .35s; }
+  .playbtn svg { width: 24px; height: 24px; margin-left: 3px; fill: var(--gold-hi); }
+  .ccover:hover .playbtn, .ccover:focus-visible .playbtn { transform: scale(1.08); background: var(--gold); }
+  .ccover:hover .playbtn svg, .ccover:focus-visible .playbtn svg { fill: #1a1408; }
+  .ccover:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .card:not(.out) .playbtn { display: none; }   /* nothing to play before the day */
+  .cstory { flex: 1; display: flex; flex-direction: column; gap: 9px; padding: 18px 18px 20px; color: #1c1914;
+    background: linear-gradient(90deg, rgba(60,40,10,.12), rgba(60,40,10,0) 7%), repeating-linear-gradient(0deg, transparent 0 27px, rgba(138,100,36,.07) 27px 28px), #f8f2e4; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; align-items: center; }
+  .bign { font-family: var(--f-head); font-size: 40px; font-weight: 800; line-height: .9; letter-spacing: -0.03em; color: var(--gold-deep); font-variant-numeric: lining-nums; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); }
+  .status { font-size: 11px; font-weight: 700; letter-spacing: .06em; border: 1px solid rgba(138,100,36,.45); color: #5c4520; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .status.out { background: var(--gold); color: #1a1408; border-color: var(--gold); }
+  .status:empty { display: none; }
+  .title { margin: 0; font-size: 19px; line-height: 1.18; overflow-wrap: anywhere; hyphens: auto; }
+  .rule { width: 40px; height: 2px; background: var(--grad-gold, var(--gold)); }
+  .line { margin: 0; font-size: 15px; line-height: 1.5; color: #3b342a; }
+  /* phones: two books side by side, the page scrolls only down */
+  @media (max-width: 599px) {
+    .sgrid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cstory { padding: 12px 12px 14px; gap: 7px; }
+    .bign { font-size: 28px; }
+    .status { font-size: 10px; padding: 2px 8px; }
+    .title { font-size: 15px; }
+    .tag { font-size: 9.5px; letter-spacing: .12em; }
+    .line { font-size: 13px; line-height: 1.42; }
+    .playbtn { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .playbtn, .clip { transition: none; } }
+</style>
+
+<script>
+  import { track } from '../lib/ev';
+  const root = document.querySelector<HTMLElement>('.seasons');
+  if (root) {
+    const L = JSON.parse(root.dataset.labels!);
+    const loc = root.dataset.locale!;
+    const cards = [...root.querySelectorAll<HTMLElement>('.card')];
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    cards.forEach((li) => {
+      const st = li.querySelector<HTMLElement>('.status')!;
+      const d = li.dataset.date;
+      if (!d) { st.textContent = L.prod; return; }
+      const date = new Date(d + 'T00:00:00');
+      if (date <= today) { st.textContent = L.out; st.classList.add('out'); li.classList.add('out'); }
+      else {
+        st.textContent = `${L.soon} · ${date.toLocaleDateString(loc, { day: 'numeric', month: 'short' })}`;
+        const a = li.querySelector('.ccover')!; a.removeAttribute('href'); a.setAttribute('tabindex', '-1'); a.setAttribute('aria-disabled', 'true');
+      }
+    });
+    // the muted clip of one book at a time: the one under the pointer, or on a phone the one most in view
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current: HTMLElement | null = null;
+    const preview = (li: HTMLElement | null) => {
+      if (reduce || li === current) return;
+      if (current) { current.classList.remove('playing'); current.querySelector('video')?.pause(); }
+      current = li;
+      const v = li?.querySelector<HTMLVideoElement>('video.clip');
+      if (!li || !v) return;
+      if (!v.src) v.src = v.dataset.src!;
+      v.play().then(() => li.classList.add('playing')).catch(() => {});
+    };
+    if (matchMedia('(hover: hover)').matches) {
+      cards.forEach((li) => { li.addEventListener('mouseenter', () => preview(li)); li.addEventListener('mouseleave', () => preview(null)); });
+    } else {
+      const seen = new Map<Element, number>();
+      const io = new IntersectionObserver((ents) => {
+        ents.forEach((e) => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+        const best = [...seen].filter(([, r]) => r > 0.85).sort((a, b) => b[1] - a[1])[0];
+        preview(best ? (best[0] as HTMLElement) : null);
+      }, { threshold: [0, 0.85, 1] });
+      cards.forEach((li) => io.observe(li.querySelector('.ccover')!.parentElement!));
+    }
+    // play in the same in-page player as season one (Episodes.astro listens for 'play-ep')
+    root.querySelectorAll<HTMLAnchorElement>('a.ccover[data-yt]').forEach((a) => a.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      if (!a.closest('.card')!.classList.contains('out')) return;
+      preview(null);
+      track('ep_play', a.dataset.n ?? '');
+      window.dispatchEvent(new CustomEvent('play-ep', { detail: { ids: a.dataset.yt, dates: a.dataset.dates, title: a.dataset.title } }));
+    }));
+  }
+</script>

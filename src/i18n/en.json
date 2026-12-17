@@ -40,7 +40,11 @@
     "more_title": "The next season is already in the works.",
     "more_text": "So much more to learn. Follow along so you don't miss the next shelf.",
     "open": "Open the book",
-    "swipe": "swipe"
+    "swipe": "swipe",
+    "s2_eyebrow": "Season two",
+    "s2_title": "Twelve more books.",
+    "s3_eyebrow": "Season three",
+    "s3_title": "A new shelf begins."
   },
   "topics": {
     "intro": "Intro",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "Is a Swissy the right dog for you? The honest answer."
+    },
+    "13": {
+      "line": "A big dog grows up slowly. What that means for you."
+    },
+    "14": {
+      "line": "Hair: everywhere. Drool: barely. Barking: let's talk."
+    },
+    "15": {
+      "line": "Pulling is in my blood. Here's how we walk nicely anyway."
+    },
+    "16": {
+      "line": "How long can a dog stay home alone? Our honest version."
+    },
+    "17": {
+      "line": "Want a marathon partner? Wrong dog. A hiking buddy? Hi."
+    },
+    "18": {
+      "line": "Gentle giant? Yes. Babysitter? Never."
+    },
+    "19": {
+      "line": "Boy or girl? Choose the dog, not the label."
+    },
+    "20": {
+      "line": "What my breed is prone to, and when it means an emergency vet."
+    },
+    "21": {
+      "line": "Why my breed keeps meeting the same health problems."
+    },
+    "22": {
+      "line": "Food, vet, insurance: what a big dog really costs each month."
+    },
+    "23": {
+      "line": "Adopting an adult dog: what you gain and what to ask the shelter."
+    },
+    "24": {
+      "line": "Who a Swissy suits, and who it doesn't. The season finale."
+    },
+    "25": {
+      "line": "A puppy for Christmas? Why waiting is the kinder gift."
+    },
+    "26": {
+      "line": "Same family, same colours. How to tell a Swissy from a Berner."
     }
   },
   "guide": {
