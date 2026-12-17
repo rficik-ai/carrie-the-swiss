@@ -40,7 +40,11 @@
     "more_title": "Het volgende seizoen is al in de maak.",
     "more_text": "Er valt nog zoveel te leren. Volg me, dan mis je de volgende plank niet.",
     "open": "Open het boek",
-    "swipe": "veeg"
+    "swipe": "veeg",
+    "s2_eyebrow": "Seizoen twee",
+    "s2_title": "Nog twaalf boeken.",
+    "s3_eyebrow": "Seizoen drie",
+    "s3_title": "Een nieuwe plank begint."
   },
   "topics": {
     "intro": "Intro",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "Is een Swissy de juiste hond voor jou? Het eerlijke antwoord."
+    },
+    "13": {
+      "line": "Een grote hond wordt langzaam volwassen. Wat dat voor jou betekent."
+    },
+    "14": {
+      "line": "Haar: overal. Kwijl: nauwelijks. Blaffen: laten we praten."
+    },
+    "15": {
+      "line": "Trekken zit in mijn bloed. Zo lopen we toch netjes."
+    },
+    "16": {
+      "line": "Hoe lang mag een hond alleen thuis blijven? Onze eerlijke versie."
+    },
+    "17": {
+      "line": "Een marathonmaatje? Verkeerde hond. Een wandelmaatje? Hoi."
+    },
+    "18": {
+      "line": "Zachtaardige reus? Ja. Oppas? Nooit."
+    },
+    "19": {
+      "line": "Reu of teef? Kies de hond, niet het etiket."
+    },
+    "20": {
+      "line": "Waar mijn ras vatbaar voor is, en wanneer het meteen naar de dierenarts moet."
+    },
+    "21": {
+      "line": "Waarom mijn ras steeds dezelfde gezondheidsproblemen tegenkomt."
+    },
+    "22": {
+      "line": "Voer, dierenarts, verzekering: wat een grote hond echt per maand kost."
+    },
+    "23": {
+      "line": "Een volwassen hond adopteren: wat je wint en wat je het asiel vraagt."
+    },
+    "24": {
+      "line": "Voor wie een Swissy past, en voor wie niet. De seizoensfinale."
+    },
+    "25": {
+      "line": "Een puppy onder de boom? Waarom wachten het mooiere cadeau is."
+    },
+    "26": {
+      "line": "Zelfde familie, zelfde kleuren. Zo zie je het verschil tussen een Swissy en een Berner."
     }
   },
   "guide": {
