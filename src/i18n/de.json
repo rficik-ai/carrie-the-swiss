@@ -40,7 +40,11 @@
     "more_title": "Die nächste Staffel entsteht schon.",
     "more_text": "Es gibt noch so viel zu lernen. Folg mir, damit du das nächste Regal nicht verpasst.",
     "open": "Buch öffnen",
-    "swipe": "wischen"
+    "swipe": "wischen",
+    "s2_eyebrow": "Staffel zwei",
+    "s2_title": "Zwölf weitere Bücher.",
+    "s3_eyebrow": "Staffel drei",
+    "s3_title": "Ein neues Regal beginnt."
   },
   "topics": {
     "intro": "Intro",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "Ist ein Swissy der richtige Hund für dich? Die ehrliche Antwort."
+    },
+    "13": {
+      "line": "Ein großer Hund wird langsam erwachsen. Was das für dich heißt."
+    },
+    "14": {
+      "line": "Haare: überall. Sabbern: kaum. Bellen: reden wir drüber."
+    },
+    "15": {
+      "line": "Ziehen liegt mir im Blut. So laufen wir trotzdem schön."
+    },
+    "16": {
+      "line": "Wie lange darf ein Hund allein zu Hause bleiben? Unsere ehrliche Version."
+    },
+    "17": {
+      "line": "Ein Marathonpartner? Falscher Hund. Ein Wanderkumpel? Hallo."
+    },
+    "18": {
+      "line": "Sanfter Riese? Ja. Babysitter? Nie."
+    },
+    "19": {
+      "line": "Rüde oder Hündin? Wähl den Hund, nicht das Etikett."
+    },
+    "20": {
+      "line": "Wofür meine Rasse anfällig ist und wann es sofort zum Tierarzt geht."
+    },
+    "21": {
+      "line": "Warum meine Rasse immer wieder dieselben Gesundheitsprobleme hat."
+    },
+    "22": {
+      "line": "Futter, Tierarzt, Versicherung: was ein großer Hund im Monat wirklich kostet."
+    },
+    "23": {
+      "line": "Einen erwachsenen Hund adoptieren: was du gewinnst und was du das Tierheim fragst."
+    },
+    "24": {
+      "line": "Wem ein Swissy passt und wem nicht. Das Staffelfinale."
+    },
+    "25": {
+      "line": "Ein Welpe unterm Baum? Warum Warten das bessere Geschenk ist."
+    },
+    "26": {
+      "line": "Gleiche Familie, gleiche Farben. So unterscheidest du Swissy und Berner."
     }
   },
   "guide": {

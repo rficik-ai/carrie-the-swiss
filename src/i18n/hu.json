@@ -40,7 +40,11 @@
     "more_title": "A következő évad már készül.",
     "more_text": "Még annyi mindent lehet tanulni. Kövess, hogy le ne maradj a következő polcról.",
     "open": "Könyv kinyitása",
-    "swipe": "húzd"
+    "swipe": "húzd",
+    "s2_eyebrow": "Második évad",
+    "s2_title": "Még tizenkét könyv.",
+    "s3_eyebrow": "Harmadik évad",
+    "s3_title": "Új polc kezdődik."
   },
   "topics": {
     "intro": "Bevezető",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "Neked való kutya a Swissy? Az őszinte válasz."
+    },
+    "13": {
+      "line": "Egy nagy kutya lassan nő fel. Mit jelent ez neked."
+    },
+    "14": {
+      "line": "Szőr: mindenhol. Nyáladzás: alig. Ugatás: beszéljünk róla."
+    },
+    "15": {
+      "line": "A húzás a véremben van. Így mégis szépen sétálunk."
+    },
+    "16": {
+      "line": "Mennyi ideig maradhat egyedül egy kutya otthon? A mi őszinte változatunk."
+    },
+    "17": {
+      "line": "Maratoni társat keresel? Rossz kutya. Túratársat? Szia."
+    },
+    "18": {
+      "line": "Szelíd óriás? Igen. Bébiszitter? Soha."
+    },
+    "19": {
+      "line": "Kan vagy szuka? A kutyát válaszd, ne a címkét."
+    },
+    "20": {
+      "line": "Mire hajlamos a fajtám, és mikor kell azonnal állatorvoshoz menni."
+    },
+    "21": {
+      "line": "Miért küzd a fajtám mindig ugyanazokkal az egészségügyi gondokkal."
+    },
+    "22": {
+      "line": "Táp, állatorvos, biztosítás: mennyibe kerül valójában egy nagy kutya havonta."
+    },
+    "23": {
+      "line": "Felnőtt kutya örökbefogadása: mit nyersz, és mit kérdezz a menhelyen."
+    },
+    "24": {
+      "line": "Kinek való a Swissy, és kinek nem. Az évadzáró."
+    },
+    "25": {
+      "line": "Kiskutya a fa alá? Miért jobb ajándék a várakozás."
+    },
+    "26": {
+      "line": "Ugyanaz a család, ugyanazok a színek. Így különböztesd meg a Swissyt a berni pásztorkutyától."
     }
   },
   "guide": {

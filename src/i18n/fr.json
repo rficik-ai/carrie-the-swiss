@@ -40,7 +40,11 @@
     "more_title": "La prochaine saison est déjà en préparation.",
     "more_text": "Il reste tant de choses à apprendre. Suivez-moi pour ne pas rater la prochaine étagère.",
     "open": "Ouvrir le livre",
-    "swipe": "glissez"
+    "swipe": "glissez",
+    "s2_eyebrow": "Saison deux",
+    "s2_title": "Douze livres de plus.",
+    "s3_eyebrow": "Saison trois",
+    "s3_title": "Une nouvelle étagère commence."
   },
   "topics": {
     "intro": "Intro",
@@ -89,6 +93,48 @@
     },
     "12": {
       "line": "Un Swissy est-il le bon chien pour vous ? La réponse honnête."
+    },
+    "13": {
+      "line": "Un grand chien grandit lentement. Ce que cela veut dire pour vous."
+    },
+    "14": {
+      "line": "Poils : partout. Bave : à peine. Aboiements : parlons-en."
+    },
+    "15": {
+      "line": "Tirer, c'est dans mon sang. Voici comment on marche bien quand même."
+    },
+    "16": {
+      "line": "Combien de temps un chien peut-il rester seul ? Notre version honnête."
+    },
+    "17": {
+      "line": "Un partenaire de marathon ? Mauvais chien. Un compagnon de randonnée ? Coucou."
+    },
+    "18": {
+      "line": "Doux géant ? Oui. Baby-sitter ? Jamais."
+    },
+    "19": {
+      "line": "Mâle ou femelle ? Choisissez le chien, pas l'étiquette."
+    },
+    "20": {
+      "line": "Ce à quoi ma race est prédisposée, et quand il faut filer chez le vétérinaire."
+    },
+    "21": {
+      "line": "Pourquoi ma race retrouve toujours les mêmes problèmes de santé."
+    },
+    "22": {
+      "line": "Nourriture, vétérinaire, assurance : ce que coûte vraiment un grand chien par mois."
+    },
+    "23": {
+      "line": "Adopter un chien adulte : ce que vous y gagnez et quoi demander au refuge."
+    },
+    "24": {
+      "line": "À qui un Swissy convient, et à qui non. Le final de la saison."
+    },
+    "25": {
+      "line": "Un chiot sous le sapin ? Pourquoi attendre est le plus beau cadeau."
+    },
+    "26": {
+      "line": "Même famille, mêmes couleurs. Comment distinguer un Swissy d'un Bouvier bernois."
     }
   },
   "guide": {
