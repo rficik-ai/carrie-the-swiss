@@ -103,7 +103,8 @@ Write in ${LANG_NAMES[lang]}. Use exactly three sections, each starting with a m
   });
   if (!res.ok) { console.log('anthropic quiz error', res.status, (await res.text()).slice(0, 300)); return json({ error: 'upstream' }, 502); }
   const data = await res.json();
-  const text = (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim();
+  // the quiz shares the chat's system prompt, so its reply carries the topic tag too: never show it, never count it here
+  const text = splitTopic((data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim()).reply;
   return text ? json({ reply: text }) : json({ error: 'empty_reply' }, 502);
 }
 

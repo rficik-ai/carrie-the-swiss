@@ -18,7 +18,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Ochrana súkromia',
     title: 'Ochrana súkromia',
     meta: 'Kto prevádzkuje Carrie the Swiss, aké údaje web spracúva a aké máte práva.',
-    updated: 'Platné od 6. 11. 2026',
+    updated: 'Platné od 17. 12. 2026',
     intro: 'Krátko a jasne: web nepoužíva sledovacie cookies, návštevy počítame anonymne a váš e-mail uchovávame, len ak sa prihlásite a prihlásenie potvrdíte.',
     sections: [
       { h: 'Kto zodpovedá za vaše údaje', p: ['Web carrietheswiss.com a newsletter Carrie the Swiss prevádzkuje Ing. Róbert Nagy. Kontakt: info@carrietheswiss.com.'] },
@@ -48,7 +48,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Privacy',
     title: 'Privacy',
     meta: 'Who runs Carrie the Swiss, what data the site processes and what your rights are.',
-    updated: 'Effective 6 November 2026',
+    updated: 'Effective 17 December 2026',
     intro: 'Short and plain: the site uses no tracking cookies, visits are counted anonymously, and your e-mail is stored only if you sign up and confirm it.',
     sections: [
       { h: 'Who is responsible', p: ['The site carrietheswiss.com and the Carrie the Swiss newsletter are run by Ing. Róbert Nagy. Contact: info@carrietheswiss.com.'] },
@@ -78,7 +78,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Ochrana soukromí',
     title: 'Ochrana soukromí',
     meta: 'Kdo provozuje Carrie the Swiss, jaké údaje web zpracovává a jaká máte práva.',
-    updated: 'Platné od 6. listopadu 2026',
+    updated: 'Platné od 17. prosince 2026',
     intro: 'Stručně a jasně: web nepoužívá sledovací cookies, návštěvy počítáme anonymně a váš e-mail uchováváme, jen pokud se přihlásíte a přihlášení potvrdíte.',
     sections: [
       { h: 'Kdo odpovídá za vaše údaje', p: ['Web carrietheswiss.com a newsletter Carrie the Swiss provozuje Ing. Róbert Nagy. Kontakt: info@carrietheswiss.com.'] },
@@ -108,7 +108,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Datenschutz',
     title: 'Datenschutzerklärung',
     meta: 'Wer Carrie the Swiss betreibt, welche Daten die Website verarbeitet und welche Rechte du hast.',
-    updated: 'Gültig ab 6. November 2026',
+    updated: 'Gültig ab 17. Dezember 2026',
     intro: 'Kurz und klar: Die Website nutzt keine Tracking-Cookies, Besuche zählen wir anonym, und deine E-Mail-Adresse speichern wir nur, wenn du dich anmeldest und die Anmeldung bestätigst.',
     sections: [
       { h: 'Wer verantwortlich ist', p: ['Die Website carrietheswiss.com und der Newsletter von Carrie the Swiss werden von Ing. Róbert Nagy betrieben. Kontakt: info@carrietheswiss.com.'] },
@@ -138,7 +138,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Prywatność',
     title: 'Polityka prywatności',
     meta: 'Kto prowadzi Carrie the Swiss, jakie dane przetwarza strona i jakie masz prawa.',
-    updated: 'Obowiązuje od 6 listopada 2026 r.',
+    updated: 'Obowiązuje od 17 grudnia 2026 r.',
     intro: 'Krótko i jasno: strona nie używa śledzących plików cookie, wizyty liczymy anonimowo, a twój e-mail przechowujemy tylko wtedy, gdy się zapiszesz i potwierdzisz zapis.',
     sections: [
       { h: 'Kto odpowiada za twoje dane', p: ['Stronę carrietheswiss.com i newsletter Carrie the Swiss prowadzi Ing. Róbert Nagy. Kontakt: info@carrietheswiss.com.'] },
@@ -168,7 +168,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Confidentialité',
     title: 'Politique de confidentialité',
     meta: 'Qui gère Carrie the Swiss, quelles données le site traite et quels sont vos droits.',
-    updated: 'En vigueur à compter du 6 novembre 2026',
+    updated: 'En vigueur à compter du 17 décembre 2026',
     intro: 'En bref : le site n’utilise aucun cookie de suivi, les visites sont comptées de façon anonyme et votre e-mail n’est conservé que si vous vous inscrivez et confirmez votre inscription.',
     sections: [
       { h: 'Responsable du traitement', p: ['Le site carrietheswiss.com et la newsletter Carrie the Swiss sont gérés par Ing. Róbert Nagy. Contact : info@carrietheswiss.com.'] },
@@ -198,7 +198,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Privacy',
     title: 'Informativa sulla privacy',
     meta: 'Chi gestisce Carrie the Swiss, quali dati tratta il sito e quali sono i tuoi diritti.',
-    updated: 'In vigore dal 6 novembre 2026',
+    updated: 'In vigore dal 17 dicembre 2026',
     intro: 'In breve: il sito non usa cookie di tracciamento, le visite vengono contate in forma anonima e la tua e-mail viene conservata solo se ti iscrivi e confermi l’iscrizione.',
     sections: [
       { h: 'Titolare del trattamento', p: ['Il sito carrietheswiss.com e la newsletter di Carrie the Swiss sono gestiti da Ing. Róbert Nagy. Contatto: info@carrietheswiss.com.'] },
@@ -228,7 +228,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Privacidad',
     title: 'Política de privacidad',
     meta: 'Quién gestiona Carrie the Swiss, qué datos trata la web y qué derechos tienes.',
-    updated: 'Vigente desde el 6 de noviembre de 2026',
+    updated: 'Vigente desde el 17 de diciembre de 2026',
     intro: 'En pocas palabras: la web no usa cookies de seguimiento, las visitas se cuentan de forma anónima y tu correo solo se guarda si te suscribes y confirmas la suscripción.',
     sections: [
       { h: 'Responsable del tratamiento', p: ['La web carrietheswiss.com y la newsletter de Carrie the Swiss las gestiona Ing. Róbert Nagy. Contacto: info@carrietheswiss.com.'] },
@@ -258,7 +258,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Конфіденційність',
     title: 'Політика конфіденційності',
     meta: 'Хто керує Carrie the Swiss, які дані обробляє сайт і які у вас права.',
-    updated: 'Діє з 6 листопада 2026 року',
+    updated: 'Діє з 17 грудня 2026 року',
     intro: 'Коротко і зрозуміло: сайт не використовує файлів cookie для відстеження, відвідування ми рахуємо анонімно, а ваш e-mail зберігаємо, лише якщо ви підпишетеся й підтвердите підписку.',
     sections: [
       { h: 'Хто відповідає за ваші дані', p: ['Сайт carrietheswiss.com і розсилку Carrie the Swiss веде Ing. Róbert Nagy. Контакт: info@carrietheswiss.com.'] },
@@ -288,7 +288,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Adatvédelem',
     title: 'Adatvédelmi tájékoztató',
     meta: 'Ki üzemelteti a Carrie the Swiss oldalt, milyen adatokat kezel a weboldal, és milyen jogaid vannak.',
-    updated: 'Hatályos: 2026. november 6-tól',
+    updated: 'Hatályos: 2026. december 17-től',
     intro: 'Röviden és érthetően: az oldal nem használ követő sütiket, a látogatásokat névtelenül számoljuk, az e-mail-címedet pedig csak akkor tároljuk, ha feliratkozol, és megerősíted a feliratkozást.',
     sections: [
       { h: 'Ki felel az adataidért', p: ['A carrietheswiss.com weboldalt és a Carrie the Swiss hírlevelet Ing. Róbert Nagy üzemelteti. Kapcsolat: info@carrietheswiss.com.'] },
@@ -318,7 +318,7 @@ export const PRIVACY: Partial<Record<Locale, PrivacyCopy>> = {
     link: 'Privacy',
     title: 'Privacyverklaring',
     meta: 'Wie Carrie the Swiss beheert, welke gegevens de site verwerkt en welke rechten je hebt.',
-    updated: 'Geldig vanaf 6 november 2026',
+    updated: 'Geldig vanaf 17 december 2026',
     intro: 'Kort en duidelijk: de site gebruikt geen trackingcookies, bezoeken tellen we anoniem en je e-mailadres bewaren we alleen als je je aanmeldt en de aanmelding bevestigt.',
     sections: [
       { h: 'Wie verantwoordelijk is', p: ['De site carrietheswiss.com en de nieuwsbrief van Carrie the Swiss worden beheerd door Ing. Róbert Nagy. Contact: info@carrietheswiss.com.'] },
