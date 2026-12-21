@@ -108,6 +108,22 @@ const ogImage = `${site}/assets/img/og.jpg`;
   // counted: tidy the address, so a shared link doesn't carry the tag on to the next visitor
   const tags = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src'].filter((k) => qs.has(k));
   if (tags.length) { tags.forEach((k) => qs.delete(k)); const s = qs.toString(); history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash); }
+  // a link to a section (#quiz, #ask…) must end on it: the browser jumps before the film has set its scroll length,
+  // so on a computer the page could stop thousands of px too high (O-070). Re-aim while the page settles, never after the visitor moves.
+  if (location.hash.length > 1) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    let moved = false;
+    const stop = () => { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
+    const aim = () => {
+      const el = document.getElementById(id);
+      if (moved || !el || !el.getClientRects().length) return;
+      const want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      if (Math.abs(el.getBoundingClientRect().top - want) > 40) el.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
+    };
+    [150, 500, 1000, 1800, 3000].forEach((ms) => setTimeout(aim, ms));
+    addEventListener('load', () => requestAnimationFrame(aim), { once: true });
+  }
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
     if (!a || a.dataset.yt) return;   // a video played in the site's own player is counted there
