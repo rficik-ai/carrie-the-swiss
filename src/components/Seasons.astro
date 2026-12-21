@@ -12,6 +12,9 @@ const topics = s.topics as Record<string, string>;
 const play = E.play ?? 'Play episode';
 const NAMES: Record<number, [string, string]> = { 2: [E.s2_eyebrow, E.s2_title], 3: [E.s3_eyebrow, E.s3_title] };
 const seasons = [...new Set(LATER.map((e) => e.season))];
+// what plays: YouTube ("yt:ID") once the episode is on YouTube (lighter on phones), else the finished file
+const srcs = (e: (typeof LATER)[number]) => (e.yt ? e.yt.map((id) => `yt:${id}`) : e.mp4 ?? []);
+const link = (e: (typeof LATER)[number]) => (e.yt ? `https://www.youtube.com/shorts/${e.yt[0]}` : e.mp4?.[0] ?? '');
 ---
 <section class="block light seasons" id="seasons" data-labels={JSON.stringify({ out: E.out, soon: E.soon, prod: E.production })} data-locale={locale}>
   {seasons.map((n) => (
@@ -23,11 +26,12 @@ const seasons = [...new Set(LATER.map((e) => e.season))];
       <ol class="sgrid">
         {LATER.filter((e) => e.season === n).map((e) => (
           <li class="card" data-date={e.date ?? ''} data-n={e.n}>
-            <a class="ccover" href={e.mp4?.[0] ?? '#'} data-n={e.n} data-yt={e.mp4?.join(',')} data-dates={e.date ?? ''} data-title={e.title} aria-label={`${play}: ${e.n} · ${e.title}`}>
-              <span class="bg" style={e.image ? `background-image:url(${e.image})` : undefined}></span>
+            {/* a plain box until the release day; the script turns it into a link (with its name) once the episode is out */}
+            <div class="ccover" data-href={link(e)} data-n={e.n} data-yt={srcs(e).join(',')} data-title={e.title} data-label={`${play}: ${e.n} · ${e.title}`}>
+              <span class="bg" data-bg={e.image}></span>
               {e.image && <video class="clip" muted loop playsinline preload="none" aria-hidden="true" data-src={e.image.replace('.jpg', '.mp4')}></video>}
               <span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-            </a>
+            </div>
             <div class="cstory">
               <span class="row"><span class="bign" aria-hidden="true">{e.n}</span><span class="status"></span></span>
               <span class="tag">{topics[e.topic]}</span>
@@ -74,7 +78,7 @@ const seasons = [...new Set(LATER.map((e) => e.season))];
   .status { font-size: 11px; font-weight: 700; letter-spacing: .06em; border: 1px solid rgba(138,100,36,.45); color: #5c4520; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
   .status.out { background: var(--gold); color: #1a1408; border-color: var(--gold); }
   .status:empty { display: none; }
-  .title { margin: 0; font-size: 19px; line-height: 1.18; overflow-wrap: anywhere; hyphens: auto; }
+  .title { margin: 0; font-size: 19px; line-height: 1.18; overflow-wrap: anywhere; hyphens: none; }
   .rule { width: 40px; height: 2px; background: var(--grad-gold, var(--gold)); }
   .line { margin: 0; font-size: 15px; line-height: 1.5; color: #3b342a; }
   /* phones: two books side by side, the page scrolls only down */
@@ -98,18 +102,31 @@ const seasons = [...new Set(LATER.map((e) => e.season))];
     const L = JSON.parse(root.dataset.labels!);
     const loc = root.dataset.locale!;
     const cards = [...root.querySelectorAll<HTMLElement>('.card')];
-    const today = new Date(); today.setHours(0, 0, 0, 0);
+    // an episode is out from 17:00 UTC on its day (the reel goes live at 18:00 Bratislava; the chat says 'coming' until then too)
+    const now = new Date();
     cards.forEach((li) => {
       const st = li.querySelector<HTMLElement>('.status')!;
       const d = li.dataset.date;
       if (!d) { st.textContent = L.prod; return; }
-      const date = new Date(d + 'T00:00:00');
-      if (date <= today) { st.textContent = L.out; st.classList.add('out'); li.classList.add('out'); }
-      else {
-        st.textContent = `${L.soon} · ${date.toLocaleDateString(loc, { day: 'numeric', month: 'short' })}`;
-        const a = li.querySelector('.ccover')!; a.removeAttribute('href'); a.setAttribute('tabindex', '-1'); a.setAttribute('aria-disabled', 'true');
+      const out = new Date(d + 'T17:00:00Z');
+      if (out <= now) {
+        st.textContent = L.out; st.classList.add('out'); li.classList.add('out');
+        const box = li.querySelector<HTMLElement>('div.ccover')!;
+        const a = document.createElement('a');
+        for (const at of box.getAttributeNames()) if (at !== 'data-href' && at !== 'data-label') a.setAttribute(at, box.getAttribute(at)!);
+        a.href = box.dataset.href!; a.setAttribute('aria-label', box.dataset.label!);
+        a.append(...box.childNodes); box.replaceWith(a);
+      } else {
+        st.textContent = `${L.soon} · ${new Date(d + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' })}`;
       }
     });
+    // covers load only when their shelf comes near the screen (14 covers ≈ 1 MB would otherwise slow the first view)
+    const covers = [...root.querySelectorAll<HTMLElement>('.bg[data-bg]')];
+    const show = (el: HTMLElement) => { el.style.backgroundImage = `url(${el.dataset.bg})`; el.removeAttribute('data-bg'); };
+    if ('IntersectionObserver' in window) {
+      const lo = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { show(e.target as HTMLElement); lo.unobserve(e.target); } }), { rootMargin: '800px 0px' });
+      covers.forEach((el) => lo.observe(el));
+    } else covers.forEach(show);
     // the muted clip of one book at a time: the one under the pointer, or on a phone the one most in view
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current: HTMLElement | null = null;
@@ -139,7 +156,7 @@ const seasons = [...new Set(LATER.map((e) => e.season))];
       if (!a.closest('.card')!.classList.contains('out')) return;
       preview(null);
       track('ep_play', a.dataset.n ?? '');
-      window.dispatchEvent(new CustomEvent('play-ep', { detail: { ids: a.dataset.yt, dates: a.dataset.dates, title: a.dataset.title } }));
+      window.dispatchEvent(new CustomEvent('play-ep', { detail: { ids: a.dataset.yt, dates: '', title: a.dataset.title } }));
     }));
   }
 </script>
