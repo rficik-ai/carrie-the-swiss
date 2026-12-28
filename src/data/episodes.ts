@@ -48,4 +48,10 @@ export const LATER: (Episode & { season: number })[] = [
   { season: 2, n: '24', mp4: [CDN + '11452b4a-ab79-45c4-bc24-72ee70664171.mp4'], title: 'So… is a Swissy right for you?', image: '/assets/ep/ep24.jpg', topic: 'buying', date: '2026-12-21' },
   { season: 3, n: '25', mp4: [CDN + 'f1b1c949-eb8c-479a-aee0-ed416bb65d96.mp4'], title: 'A puppy under the tree? Wait.', image: '/assets/ep/ep25.jpg', topic: 'buying', date: '2026-12-23' },
   { season: 3, n: '26', mp4: [CDN + '75c58d14-41d2-4972-b41c-d809ffc96be9.mp4'], title: 'Swissy or Berner? How to tell us apart.', image: '/assets/ep/ep26.jpg', topic: 'history', date: '2026-12-28' },
+  { season: 3, n: '27', mp4: [CDN + '6bda7594-536c-4f75-8848-ec34b2f6d354.mp4'], title: 'Swissy in a flat?', image: '/assets/ep/ep27.jpg', topic: 'ownership', date: '2026-12-30' },
+  { season: 3, n: '28', mp4: [CDN + 'df4941c4-aa76-4ec3-a8b8-65d7cd4ba57b.mp4'], title: 'The Swissy lick', image: '/assets/ep/ep28.jpg', topic: 'health', date: '2027-01-04' },
+  { season: 3, n: '29', mp4: [CDN + '05b17848-d452-4d22-9b83-17c8352267dd.mp4'], title: 'How big do we get?', image: '/assets/ep/ep29.jpg', topic: 'ownership', date: '2027-01-06' },
+  { season: 3, n: '30', mp4: [CDN + '82fdb17f-5868-4e7e-99ed-90fbd8ddddee.mp4'], title: 'Swissies and kids', image: '/assets/ep/ep30.jpg', topic: 'ownership', date: '2027-01-08' },
+  { season: 3, n: '31', mp4: [CDN + 'cbdf17c6-12b9-467f-a5cb-017a0edddcb5.mp4'], title: 'Hot or cold? Swissy weather', image: '/assets/ep/ep31.jpg', topic: 'health', date: '2027-01-11' },
+  { season: 3, n: '32', mp4: [CDN + '4c2b11f5-1fbf-43ef-9de3-f3a61c1e9b32.mp4'], title: 'Brushing a Swissy', image: '/assets/ep/ep32.jpg', topic: 'ownership', date: '2027-01-13' },
 ];
