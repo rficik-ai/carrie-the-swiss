@@ -27,13 +27,18 @@ import fMark6 from '@fontsource/cinzel/files/cinzel-latin-600-normal.woff2?url';
 import fMark7 from '@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?url';
 import fHead from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import fBody from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
-const FIRST_FONTS = [fHead, fBody, fMark7, fMark6];
+// Languages whose titles need Montserrat letters outside latin (č, ň, ő, ł; Cyrillic) get that file early too: found
+// late, after the first layout, it re-laid out the whole page in one long task (SK Lighthouse TBT up to ~900 ms, O-088).
+import fHeadExt from '@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2?url';
+import fHeadCyr from '@fontsource-variable/montserrat/files/montserrat-cyrillic-wght-normal.woff2?url';
+const HEAD_EXTRA: Partial<Record<string, string>> = { sk: fHeadExt, cs: fHeadExt, pl: fHeadExt, hu: fHeadExt, uk: fHeadCyr };
 
 export function getStaticPaths() {
   return availableLocales().map((lang) => ({ params: { lang } }));
 }
 const locale = Astro.params.lang as Locale;
 const s = t(locale);
+const FIRST_FONTS = [fHead, ...(HEAD_EXTRA[locale] ? [HEAD_EXTRA[locale]!] : []), fBody, fMark7, fMark6];
 // for search engines only (nothing visible): who runs the site and which profiles belong to it
 const home = Astro.site!.toString();
 const LD = {
